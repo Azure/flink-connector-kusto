@@ -40,7 +40,7 @@ jobs:
   - bash: |
       set -euo pipefail
 
-      source_ref="$(Build.SourceBranch)"
+      source_ref="${BUILD_SOURCE_BRANCH}"
       if [[ -n "${SOURCE_TAG}" ]]; then
         source_ref="${SOURCE_TAG}"
         if [[ "${source_ref}" != refs/tags/* ]]; then
@@ -64,6 +64,7 @@ jobs:
       echo "##vso[task.setvariable variable=RELEASE_COMMIT]$(git rev-parse HEAD)"
     displayName: Check out release tag
     env:
+      BUILD_SOURCE_BRANCH: $(Build.SourceBranch)
       SOURCE_TAG: ${{ parameters.sourceTag }}
 
   - task: JavaToolInstaller@0
